@@ -22,7 +22,7 @@ export default function ProductDetail() {
 
   useEffect(() => {
     apiClient
-      .get(`sanpham/chitietsanpham/${maSanPham}`)
+      .get(`sanpham/${maSanPham}`)
       .then((response) => setSanPham(response.data))
       .catch((error) => console.error("Lỗi tải sản phẩm: ", error));
   }, [maSanPham]);
@@ -52,7 +52,7 @@ export default function ProductDetail() {
       >
         <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
         <img
-          src={getProductImageUrl(sanPham?.hinhAnh)}
+          src={sanPham?.hinhAnh ? getProductImageUrl(sanPham.hinhAnh) : null}
           alt="Event cover"
           className="relative z-20 aspect-video w-full object-cover  "
         />
