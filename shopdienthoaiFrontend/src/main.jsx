@@ -15,6 +15,10 @@ import RequireAdmin from "./components/RequireAdmin.jsx";
 import RequireAuth from "./components/RequireAuth.jsx";
 import Profile from "./components/Profile.jsx";
 import AdminProducts from "./components/admin/AdminProducts.jsx";
+import UserLayout from "./components/user/UserLayout.jsx";
+import UserProfile from "./components/user/UserProfile.jsx";
+import UserOrders from "./components/user/UserOrders.jsx";
+import UserOrderDetail from "./components/user/UserOrderDetail.jsx";
 
 import {
   createBrowserRouter,
@@ -37,6 +41,11 @@ const routeDenfinitions = createRoutesFromElements(
     <Route path="/chitietsanpham/:maSanPham" element={<ProductDetail />} />
     <Route element={<RequireAuth />}>
       <Route path="/profile" element={<Profile />} />
+      <Route path="/user" element={<UserLayout />}>
+        <Route index element={<UserProfile />} />
+        <Route path="orders" element={<UserOrders />} />
+        <Route path="orders/:orderId" element={<UserOrderDetail />} />
+      </Route>
     </Route>
     <Route element={<RequireAdmin />}>
       <Route path="/admin" element={<AdminLayout />}>

@@ -59,7 +59,7 @@ export default function Header() {
           {isLoggedIn ? (
             <>
               <Link
-                to="/profile"
+                to="/user"
                 className="rounded-full border border-[#e5e6e9] px-4 py-2 text-sm font-semibold"
               >
                 Tài khoản
