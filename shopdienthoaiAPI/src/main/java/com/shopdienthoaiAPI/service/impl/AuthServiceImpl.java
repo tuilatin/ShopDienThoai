@@ -82,6 +82,9 @@ public class AuthServiceImpl implements IAuthService {
         if (taiKhoan != null
                 && "ACTIVE".equalsIgnoreCase(taiKhoan.getTrangThai())
                 && passwordEncoder.matches(requestDto.password(), taiKhoan.getMatKhauHash())) {
+            KhachHang khachHang = khachHangRepository.findKhachHangByMaKhachHang(taiKhoan.getKhachHang().getMaKhachHang());
+
+
             return new DangNhapResponseDto(
                     taiKhoan.getMaTaiKhoan(),
                     taiKhoan.getTenDangNhap(),
