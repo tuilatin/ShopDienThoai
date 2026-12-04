@@ -43,6 +43,9 @@ const routeDenfinitions = createRoutesFromElements(
         <Route path="products" element={<AdminProducts />} />
       </Route>
     </Route>
+    {/* <Route element={<RequireUser />}>
+    
+    </Route> */}
   </Route>,
 );
 
