@@ -10,11 +10,31 @@ export async function loginAction({ request }) {
 
   try {
     const response = await apiClient.post("/auth/dangnhap", loginData);
-    const { jwtToken, vaiTro } = response.data;
+    const {
+      jwtToken,
+      vaiTro,
+      maTaiKhoan,
+      tenDangNhap,
+      hoTen,
+      soDienThoai,
+      email,
+      diaChi,
+    } = response.data;
     sessionStorage.setItem("jwtToken", jwtToken);
     sessionStorage.setItem("vaiTro", vaiTro);
     window.dispatchEvent(new Event("authChanged"));
-    return redirect(vaiTro === "ADMIN" ? "/admin" : "/user");
+    return {
+      success: true,
+      user: {
+        maTaiKhoan,
+        tenDangNhap,
+        vaiTro,
+        hoTen,
+        soDienThoai,
+        email,
+        diaChi,
+      },
+    };
   } catch (error) {
     return {
       success: false,

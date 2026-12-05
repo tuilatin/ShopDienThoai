@@ -26,6 +26,7 @@ import {
   Route,
   RouterProvider,
 } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
 
 const routeDenfinitions = createRoutesFromElements(
   <Route path="/" element={<App />}>
@@ -62,6 +63,8 @@ const appRouter = createBrowserRouter(routeDenfinitions);
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={appRouter} />
+    <AuthProvider>
+      <RouterProvider router={appRouter} />
+    </AuthProvider>
   </StrictMode>,
 );
