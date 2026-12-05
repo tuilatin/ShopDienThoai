@@ -83,14 +83,15 @@ public class AuthServiceImpl implements IAuthService {
                 && "ACTIVE".equalsIgnoreCase(taiKhoan.getTrangThai())
                 && passwordEncoder.matches(requestDto.password(), taiKhoan.getMatKhauHash())) {
             KhachHang khachHang = khachHangRepository.findKhachHangByMaKhachHang(taiKhoan.getKhachHang().getMaKhachHang());
-
-
             return new DangNhapResponseDto(
                     taiKhoan.getMaTaiKhoan(),
                     taiKhoan.getTenDangNhap(),
                     taiKhoan.getVaiTro(),
-                    jwtService.generateToken(taiKhoan.getTenDangNhap())
-            );
+                    jwtService.generateToken(taiKhoan.getTenDangNhap()),
+                    khachHang.getTenKhachHang(),
+                    khachHang.getSoDienThoai(),
+                    khachHang.getEmail(),
+                    khachHang.getDiaChi());
         }
         throw new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED,
