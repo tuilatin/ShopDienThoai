@@ -1,18 +1,29 @@
+import { useAuth } from "../../context/AuthContext";
 import { AtSign, MapPin, Phone, UserRound } from "lucide-react";
 
-const profileFields = [
-  { label: "Họ và tên", value: "Nguyễn Văn An", icon: UserRound },
-  { label: "Số điện thoại", value: "0901 234 567", icon: Phone },
-  { label: "Email", value: "nguyenvanan@email.com", icon: AtSign },
-  {
-    label: "Địa chỉ nhận hàng",
-    value: "12 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
-    icon: MapPin,
-    wide: true,
-  },
-];
-
 export default function UserProfile() {
+  const { user } = useAuth();
+
+  const profileFields = [
+    {
+      label: "Họ và tên",
+      value: user?.tenKhachHang || "Chưa có thông tin",
+      icon: UserRound,
+    },
+    {
+      label: "Số điện thoại",
+      value: user?.soDienThoai || "Chưa có thông tin",
+      icon: Phone,
+    },
+    { label: "Email", value: user?.email || "Chưa có thông tin", icon: AtSign },
+    {
+      label: "Địa chỉ nhận hàng",
+      value: user?.diaChi || "Chưa có thông tin",
+      icon: MapPin,
+      wide: true,
+    },
+  ];
+
   return (
     <article className="overflow-hidden rounded-2xl border border-[#e8e9ec] bg-white shadow-sm">
       <div className="flex items-start gap-3 border-b border-[#eceef1] px-5 py-5 sm:px-7">

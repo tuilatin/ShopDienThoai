@@ -1,4 +1,6 @@
-import { Form, Link, useActionData } from "react-router-dom";
+import { useEffect } from "react";
+import { Form, Link, useActionData, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const labelStyle =
   "block mb-2 text-sm font-medium text-gray-900 dark:text-white";
@@ -7,6 +9,18 @@ const textFieldStyle =
 
 export default function Login() {
   const actionData = useActionData();
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  useEffect(() => {
+    if (!actionData?.success || !actionData.user) return;
+
+    login(actionData.user);
+
+    navigate(actionData.user.vaiTro === "ADMIN" ? "/admin" : "/user", {
+      replace: true,
+    });
+  }, [actionData, login, navigate]);
 
   return (
     <>

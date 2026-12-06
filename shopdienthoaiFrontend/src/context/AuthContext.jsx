@@ -25,7 +25,7 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (context === null) {
-    throw new error("useAuth phải được dùng bên trong AuthProvider");
+    throw new Error("useAuth phải được dùng bên trong AuthProvider");
   }
 
   return context;
