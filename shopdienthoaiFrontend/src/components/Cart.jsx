@@ -30,6 +30,9 @@ export default function Cart() {
     setItems(updatedItems);
     saveGuestCart(updatedItems);
   }
+
+  function tienHanhDatHang(items) {}
+
   return (
     <main className="min-h-[calc(100vh-72px)] bg-[#f7f8fa] px-4 py-8 text-[#17191d] sm:px-6 sm:py-12 lg:px-8">
       <div className="mx-auto max-w-5xl">
@@ -157,7 +160,7 @@ export default function Cart() {
               </span>
             </div>
             <div className="mt-5 flex justify-end">
-              <Button className="bg-[#e94f37] text-white hover:bg-[#d9412b]">
+              <Button className="bg-[#e34e37] text-white hover:bg-[#d9412b]">
                 Tiến hành đặt hàng
               </Button>
             </div>
