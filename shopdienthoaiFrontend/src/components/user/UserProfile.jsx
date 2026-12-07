@@ -1,5 +1,6 @@
 import { useAuth } from "../../context/AuthContext";
 import { AtSign, MapPin, Phone, UserRound } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function UserProfile() {
   const { user } = useAuth();
@@ -36,6 +37,13 @@ export default function UserProfile() {
             Thông tin cá nhân và liên hệ của bạn.
           </p>
         </div>
+        <Link
+          to="/profile"
+          state={{ editing: true }}
+          className="ml-auto shrink-0 rounded-lg bg-[#e94f37] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#d9432d]"
+        >
+          Sửa thông tin tài khoản
+        </Link>
       </div>
 
       <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-7">
