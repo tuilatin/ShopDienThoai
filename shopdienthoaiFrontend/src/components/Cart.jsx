@@ -31,7 +31,12 @@ export default function Cart() {
     saveGuestCart(updatedItems);
   }
 
-  function tienHanhDatHang(items) {}
+  const tienHanhDatHang = async (sanPhams) => {
+    const confirmed = window.confirm(
+      "Bạn có chắc chắn muốn thêm những sản phẩm này không?",
+    );
+    if (!confirmed) return;
+  };
 
   return (
     <main className="min-h-[calc(100vh-72px)] bg-[#f7f8fa] px-4 py-8 text-[#17191d] sm:px-6 sm:py-12 lg:px-8">
@@ -160,7 +165,10 @@ export default function Cart() {
               </span>
             </div>
             <div className="mt-5 flex justify-end">
-              <Button className="bg-[#e34e37] text-white hover:bg-[#d9412b]">
+              <Button
+                className="bg-[#e34e37] text-white hover:bg-[#d9412b]"
+                onClick={() => tienHanhDatHang()}
+              >
                 Tiến hành đặt hàng
               </Button>
             </div>
