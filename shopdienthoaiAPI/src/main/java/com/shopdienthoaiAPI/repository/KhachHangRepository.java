@@ -1,6 +1,5 @@
 package com.shopdienthoaiAPI.repository;
 
-import com.shopdienthoaiAPI.entity.KhachHang;
 import jakarta.validation.constraints.Size;
 import org.springframework.data.jpa.repository.JpaRepository;
 
