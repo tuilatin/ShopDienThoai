@@ -4,6 +4,7 @@ import com.shopdienthoaiAPI.dto.DangNhapRequestDto;
 import com.shopdienthoaiAPI.dto.DangNhapResponseDto;
 import com.shopdienthoaiAPI.dto.DangkyRequestDto;
 import com.shopdienthoaiAPI.dto.TaiKhoanDto;
+import com.shopdienthoaiAPI.entity.KhachHang;
 import com.shopdienthoaiAPI.entity.TaiKhoan;
 import com.shopdienthoaiAPI.repository.KhachHangRepository;
 import com.shopdienthoaiAPI.repository.TaiKhoanRepository;
