@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Form, Link, useActionData, useNavigate } from "react-router-dom";
+import { Form, Link, useActionData, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const labelStyle =
@@ -10,6 +10,7 @@ const textFieldStyle =
 export default function Login() {
   const actionData = useActionData();
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
 
   useEffect(() => {
@@ -17,10 +18,15 @@ export default function Login() {
 
     login(actionData.user);
 
-    navigate(actionData.user.vaiTro === "ADMIN" ? "/admin" : "/user", {
+    const requestedPath = location.state?.from;
+    navigate(
+      requestedPath ??
+        (actionData.user.vaiTro === "ADMIN" ? "/admin" : "/user"),
+      {
       replace: true,
-    });
-  }, [actionData, login, navigate]);
+      },
+    );
+  }, [actionData, location.state, login, navigate]);
 
   return (
     <>
