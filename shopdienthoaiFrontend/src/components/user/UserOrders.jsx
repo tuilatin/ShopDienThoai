@@ -104,9 +104,6 @@ export default function UserOrders() {
         ))}
       </div>
 
-      <div className="border-t border-[#eceef1] bg-[#fafafa] px-5 py-3 text-xs text-[#858a94] sm:px-7">
-        Thông tin đơn hàng minh họa giao diện.
-      </div>
     </article>
   );
 }

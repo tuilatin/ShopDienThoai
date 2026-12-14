@@ -102,6 +102,33 @@ public class DonHangController {
                 .toList();
     }
 
+    @GetMapping("/{maDonHang}")
+    @Transactional(readOnly = true)
+    public DonHangDto.Response findMyOrder(
+            Authentication authentication,
+            @PathVariable String maDonHang
+    ) {
+        TaiKhoan taiKhoan = taiKhoanRepository.findTaiKhoanByTenDangNhap(authentication.getName());
+        if (taiKhoan == null || taiKhoan.getKhachHang() == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy đơn hàng.");
+        }
+
+        DonHang donHang = donHangRepository.findById(maDonHang)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Không tìm thấy đơn hàng."
+                ));
+        if (!donHang.getMaKhachHang().getMaKhachHang()
+                .equals(taiKhoan.getKhachHang().getMaKhachHang())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy đơn hàng.");
+        }
+
+        return toResponse(
+                donHang,
+                chiTietDonHangRepository.findByDonHang(donHang)
+        );
+    }
+
     private String generateOrderId() {
         return donHangRepository.findTopByOrderByMaDonHangDesc()
                 .map(donHang -> nextId(donHang.getMaDonHang(), "DH"))
