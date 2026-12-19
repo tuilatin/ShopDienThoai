@@ -47,4 +47,23 @@ public final class DonHangDto {
             String diaChiGiaoHang,
             List<ItemResponse> chiTiet
     ) {}
+
+    public record AdminResponse(
+            String maDonHang,
+            Instant ngayDatHang,
+            BigDecimal tongTien,
+            String trangThai,
+            String diaChiGiaoHang,
+            String maKhachHang,
+            String tenKhachHang,
+            String soDienThoai,
+            String email,
+            List<ItemResponse> chiTiet
+    ) {}
+
+    public record StatusRequest(
+            @NotBlank(message = "Trạng thái không được để trống.")
+            @Size(max = 50, message = "Trạng thái không hợp lệ.")
+            String trangThai
+    ) {}
 }

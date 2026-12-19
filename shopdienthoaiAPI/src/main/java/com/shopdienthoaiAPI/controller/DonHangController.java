@@ -129,6 +129,83 @@ public class DonHangController {
         );
     }
 
+    @GetMapping("/admin")
+    @Transactional(readOnly = true)
+    public List<DonHangDto.AdminResponse> findAllOrdersForAdmin() {
+        return donHangRepository.findAllByOrderByNgayDatHangDesc()
+                .stream()
+                .map(donHang -> toAdminResponse(
+                        donHang,
+                        chiTietDonHangRepository.findByDonHang(donHang)
+                ))
+                .toList();
+    }
+
+    @GetMapping("/admin/{maDonHang}")
+    @Transactional(readOnly = true)
+    public DonHangDto.AdminResponse findOrderForAdmin(@PathVariable String maDonHang) {
+        DonHang donHang = donHangRepository.findById(maDonHang)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Không tìm thấy đơn hàng."
+                ));
+        return toAdminResponse(
+                donHang,
+                chiTietDonHangRepository.findByDonHang(donHang)
+        );
+    }
+
+    @PatchMapping("/{maDonHang}/trang-thai")
+    @Transactional
+    public DonHangDto.AdminResponse updateStatus(
+            @PathVariable String maDonHang,
+            @Valid @RequestBody DonHangDto.StatusRequest request
+    ) {
+        List<String> allowedStatuses = List.of(
+                "Chờ xử lý",
+                "Đang xử lý",
+                "Đang giao",
+                "Hoàn thành",
+                "Đã hủy"
+        );
+        String newStatus = request.trangThai().trim();
+        if (!allowedStatuses.contains(newStatus)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Trạng thái đơn hàng không hợp lệ.");
+        }
+
+        DonHang donHang = donHangRepository.findById(maDonHang)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Không tìm thấy đơn hàng."
+                ));
+        String oldStatus = donHang.getTrangThai();
+
+        List<ChiTietDonHang> chiTietList = chiTietDonHangRepository.findByDonHang(donHang);
+        if (!"Đã hủy".equals(oldStatus) && "Đã hủy".equals(newStatus)) {
+            for (ChiTietDonHang chiTiet : chiTietList) {
+                SanPham sanPham = chiTiet.getSanPham();
+                sanPham.setSoLuongTon(sanPham.getSoLuongTon() + chiTiet.getSoLuong());
+                sanPhamRepository.save(sanPham);
+            }
+        } else if ("Đã hủy".equals(oldStatus) && !"Đã hủy".equals(newStatus)) {
+            for (ChiTietDonHang chiTiet : chiTietList) {
+                SanPham sanPham = chiTiet.getSanPham();
+                if (sanPham.getSoLuongTon() < chiTiet.getSoLuong()) {
+                    throw new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "Sản phẩm " + sanPham.getTenSanPham() + " không đủ tồn kho."
+                    );
+                }
+                sanPham.setSoLuongTon(sanPham.getSoLuongTon() - chiTiet.getSoLuong());
+                sanPhamRepository.save(sanPham);
+            }
+        }
+
+        donHang.setTrangThai(newStatus);
+        donHangRepository.save(donHang);
+        return toAdminResponse(donHang, chiTietList);
+    }
+
     private String generateOrderId() {
         return donHangRepository.findTopByOrderByMaDonHangDesc()
                 .map(donHang -> nextId(donHang.getMaDonHang(), "DH"))
@@ -163,6 +240,32 @@ public class DonHangController {
                 donHang.getTongTien(),
                 donHang.getTrangThai(),
                 donHang.getDiaChiGiaoHang(),
+                items
+        );
+    }
+
+    private DonHangDto.AdminResponse toAdminResponse(DonHang donHang, List<ChiTietDonHang> chiTietList) {
+        List<DonHangDto.ItemResponse> items = chiTietList.stream()
+                .map(chiTiet -> new DonHangDto.ItemResponse(
+                        chiTiet.getMaChiTiet(),
+                        chiTiet.getSanPham().getMaSanPham(),
+                        chiTiet.getSanPham().getTenSanPham(),
+                        chiTiet.getSoLuong(),
+                        chiTiet.getDonGia(),
+                        chiTiet.getDonGia().multiply(BigDecimal.valueOf(chiTiet.getSoLuong()))
+                ))
+                .toList();
+        KhachHang khachHang = donHang.getMaKhachHang();
+        return new DonHangDto.AdminResponse(
+                donHang.getMaDonHang(),
+                donHang.getNgayDatHang(),
+                donHang.getTongTien(),
+                donHang.getTrangThai(),
+                donHang.getDiaChiGiaoHang(),
+                khachHang != null ? khachHang.getMaKhachHang() : null,
+                khachHang != null ? khachHang.getTenKhachHang() : null,
+                khachHang != null ? khachHang.getSoDienThoai() : null,
+                khachHang != null ? khachHang.getEmail() : null,
                 items
         );
     }

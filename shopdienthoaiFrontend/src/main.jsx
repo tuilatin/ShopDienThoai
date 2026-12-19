@@ -19,6 +19,8 @@ import UserLayout from "./components/user/UserLayout.jsx";
 import UserProfile from "./components/user/UserProfile.jsx";
 import UserOrders from "./components/user/UserOrders.jsx";
 import UserOrderDetail from "./components/user/UserOrderDetail.jsx";
+import AdminOrders from "./components/admin/AdminOrders.jsx";
+import AdminOverview from "./components/admin/AdminOverview.jsx";
 
 import {
   createBrowserRouter,
@@ -50,7 +52,9 @@ const routeDenfinitions = createRoutesFromElements(
     </Route>
     <Route element={<RequireAdmin />}>
       <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminOverview />} />
         <Route path="products" element={<AdminProducts />} />
+        <Route path="orders" element={<AdminOrders />} />
       </Route>
     </Route>
     {/* <Route element={<RequireUser />}>

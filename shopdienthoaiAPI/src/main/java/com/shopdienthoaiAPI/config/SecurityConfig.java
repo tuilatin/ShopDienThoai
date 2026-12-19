@@ -48,6 +48,8 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.POST, "/api/v1/sanpham").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/v1/sanpham/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/sanpham/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/donhang/admin/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/donhang/*/trang-thai").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/danhmuc").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/sanpham/**").permitAll()
                         .anyRequest().authenticated()

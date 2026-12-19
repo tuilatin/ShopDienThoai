@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface DonHangRepository extends JpaRepository<DonHang, String> {
     Optional<DonHang> findTopByOrderByMaDonHangDesc();
     List<DonHang> findByMaKhachHangOrderByNgayDatHangDesc(KhachHang khachHang);
+    List<DonHang> findAllByOrderByNgayDatHangDesc();
 }
